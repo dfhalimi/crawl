@@ -1,0 +1,212 @@
+[gd_scene load_steps=10 format=3 uid="uid://c43amumnabov2"]
+
+[ext_resource type="PackedScene" uid="uid://c86clyympg15e" path="res://scenes/player.tscn" id="1_bskv6"]
+[ext_resource type="AudioStream" uid="uid://dd8wyqe3hcm4w" path="res://assets/sfx/vents_ambience_001.mp3" id="1_f14uk"]
+[ext_resource type="PackedScene" uid="uid://bcneeow7s6hah" path="res://scenes/GlowstickPickup.tscn" id="1_hau5p"]
+[ext_resource type="AudioStream" uid="uid://bd5ddlbs0dn6x" path="res://assets/sfx/vents_ambience_002.mp3" id="2_16rni"]
+[ext_resource type="PackedScene" uid="uid://bap3jinabtbh3" path="res://scenes/PanelBlocker.tscn" id="4_0q5x0"]
+[ext_resource type="PackedScene" uid="uid://birvl6jxn53go" path="res://scenes/VentPortal.tscn" id="7_88j2k"]
+[ext_resource type="PackedScene" uid="uid://ch58sjke3aicl" path="res://scenes/ScrewdriverPickup.tscn" id="7_qf2lt"]
+[ext_resource type="PackedScene" uid="uid://ctcxksanh1dau" path="res://scenes/KeycardPickup.tscn" id="8_cwcay"]
+[ext_resource type="PackedScene" uid="uid://cuglunahncp6y" path="res://scenes/Door.tscn" id="9_5063j"]
+
+[node name="Main" type="Node"]
+
+[node name="GlowstickPickup" parent="." instance=ExtResource("1_hau5p")]
+transform = Transform3D(0.873874, 0, 0.486152, 0, 1, 0, -0.486152, 0, 0.873874, 0.741569, 0.0539466, 3.96953)
+
+[node name="GlowstickPickup2" parent="." instance=ExtResource("1_hau5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.09739, 0.0501545, 1.79366)
+
+[node name="Lights" type="Node" parent="."]
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0200447, 0.817504, 6.98752)
+light_color = Color(0.852484, 0.282174, 0.292231, 1)
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.99523, 0.817504, 5.94054)
+light_color = Color(0.852484, 0.282174, 0.292231, 1)
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.74803, 0.99509, 5.98026)
+light_color = Color(0.341654, 0.569504, 0.414658, 1)
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.44996, 0.356529, 10.2899)
+light_color = Color(0.521437, 0.532421, 0.198884, 1)
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.38348, 0.499897, 8.62364)
+light_color = Color(0.521437, 0.532421, 0.198884, 1)
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.563728, -4.68494)
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03692, 0.563728, -4.68494)
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="AmbienceAudioStreamPlayer001" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("1_f14uk")
+autoplay = true
+
+[node name="AudioStreamPlayer002" type="AudioStreamPlayer2D" parent="Audio"]
+stream = ExtResource("2_16rni")
+autoplay = true
+
+[node name="Player" parent="." instance=ExtResource("1_bskv6")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.048, 0.2, -5.159)
+
+[node name="PanelBlocker" parent="." instance=ExtResource("4_0q5x0")]
+transform = Transform3D(-1.4473e-07, 0, 0.332864, 0, 2.15591, 0, -3.31103, 0, -1.45499e-08, -6.041, 0.502, 5.983)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.605161, 2.23505)
+use_collision = true
+flip_faces = true
+size = Vector3(2, 1.2, 10)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8033, 0.605161, 5.50303)
+use_collision = true
+flip_faces = true
+size = Vector3(2, 1.2, 12.3383)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375671, 0.605617, 5.95335)
+flip_faces = true
+size = Vector3(15.6302, 1.2, 2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 1.10906, 0.605617, 4.80834)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -1.09366, 0.605617, 4.80834)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 5.70071, 0.605617, 8.98909)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 5.75241, 0.605617, 4.84266)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 8.12757, 0.605617, 2.4185)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 5.76287, 0.605617, 6.98443)
+flip_faces = true
+size = Vector3(0.677679, 1.2, 1.61243)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.40806, 0.605617, 7.07347)
+flip_faces = true
+size = Vector3(2.61597, 1.2, 4.24023)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.39156, 0.605617, 10.3244)
+flip_faces = true
+size = Vector3(2.61597, 1.2, 2.69653)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.58047, 0.605617, 0.822795)
+flip_faces = true
+size = Vector3(1.76865, 1.2, 2.96906)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.691406, 1.03854, -4.68563)
+flip_faces = true
+size = Vector3(5.38281, 3.5, 4)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.39225, 0.289512, -5.00365)
+size = Vector3(0.3, 2, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, 0.000261696, 0, 1, 0, -0.000261696, 0, -1, -5.38778, 1.0394, -4.67302)
+flip_faces = true
+size = Vector3(4, 3.5, 4)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 9.36332, 0.596532, 2.12966)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 4.26365, 0.596532, 11.5976)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -0.807461, 0.596532, 7.40504)
+use_collision = true
+size = Vector3(0.911377, 1.2229, 0.339752)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.79721, 0.596532, 7.3992)
+use_collision = true
+size = Vector3(0.911377, 1.2229, 0.346588)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 8.25116, 0.596531, 6.75327)
+use_collision = true
+size = Vector3(0.911377, 1.2229, 0.346588)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 8.2459, 0.596531, 5.15553)
+use_collision = true
+size = Vector3(0.911377, 1.2229, 0.346588)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 7.70391, 0.596532, 11.6386)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 9.40039, 0.596532, -0.540744)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 5.89219, 0.596532, -0.572334)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 4.12553, 0.596532, 9.13038)
+use_collision = true
+size = Vector3(1.26416, 1.2229, 0.64917)
+
+[node name="VentPortal" parent="." instance=ExtResource("7_88j2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007, 0.5, -2.659)
+
+[node name="EntrySocket" parent="VentPortal" index="0"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.0803462, 0.683468)
+
+[node name="ExitSocket" parent="VentPortal" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.79)
+
+[node name="ScrewdriverPickup" parent="." instance=ExtResource("7_qf2lt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.44931, 0.105149, 10.2885)
+
+[node name="KeycardPickup" parent="." instance=ExtResource("8_cwcay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.38879, 0.104798, 8.60758)
+
+[node name="Door" parent="." instance=ExtResource("9_5063j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.40514, 0.209234, -5.00033)
+
+[editable path="VentPortal"]

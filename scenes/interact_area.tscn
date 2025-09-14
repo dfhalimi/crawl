@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://brqq1o0a1djkt"]
+
+[ext_resource type="Script" path="res://scripts/VentEntryArea.gd" id="1_auvva"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1m5pf"]
+size = Vector3(2.18974, 1.40652, 1)
+
+[node name="VentEntryArea" type="Area3D"]
+script = ExtResource("1_auvva")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00156403, -0.00196838, 0)
+shape = SubResource("BoxShape3D_1m5pf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://birvl6jxn53go"]
+
+[ext_resource type="Script" path="res://scripts/VentPortal.gd" id="1_6jslv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptybi"]
+size = Vector3(2.31934, 1.90332, 0.592651)
+
+[node name="VentPortal" type="Node3D"]
+script = ExtResource("1_6jslv")
+
+[node name="EntrySocket" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="ExitSocket" type="Marker3D" parent="."]
+
+[node name="Hotspot" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hotspot"]
+shape = SubResource("BoxShape3D_ptybi")

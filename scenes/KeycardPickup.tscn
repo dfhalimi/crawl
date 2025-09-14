@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctcxksanh1dau"]
+
+[ext_resource type="PackedScene" uid="uid://cuth73sdrgno2" path="res://scenes/Pickup.tscn" id="1_1qjlm"]
+
+[node name="KeycardPickup" instance=ExtResource("1_1qjlm")]
+item_id = "keycard"

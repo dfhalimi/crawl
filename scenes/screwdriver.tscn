@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3f8tmug4h4l0"]
+
+[ext_resource type="Script" path="res://scripts/screwdriver.gd" id="1_qknpd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqw67"]
+size = Vector3(1.91174, 1, 2.33606)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lucun"]
+
+[node name="Screwdriver" type="Area3D"]
+script = ExtResource("1_qknpd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0167847, 0.380524, 0.66803)
+shape = SubResource("BoxShape3D_aqw67")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.225687, 0, 0.441519, 0, 0.3, 0, -0.19765, 0, 0.504148, 0, 0.0870493, 0.143645)
+mesh = SubResource("BoxMesh_lucun")

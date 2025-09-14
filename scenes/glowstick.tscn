@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmi4wyeplm8nc"]
+
+[ext_resource type="Script" path="res://scripts/glowstick.gd" id="1_hggfc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3mfix"]
+size = Vector3(1.5, 0.829, 1.5)
+
+[node name="Glowstick" type="Area3D"]
+script = ExtResource("1_hggfc")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.255348, 0.651778, 0.40315, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.411538, 0)
+shape = SubResource("BoxShape3D_3mfix")

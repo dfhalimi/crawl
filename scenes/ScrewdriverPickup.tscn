@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://ch58sjke3aicl"]
+
+[ext_resource type="PackedScene" uid="uid://cuth73sdrgno2" path="res://scenes/Pickup.tscn" id="1_jkalb"]
+
+[node name="ScrewdriverPickup" instance=ExtResource("1_jkalb")]

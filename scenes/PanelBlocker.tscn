@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bap3jinabtbh3"]
+
+[ext_resource type="Script" path="res://scripts/PanelBlocker.gd" id="1_x2ktu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_l7jxo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hp0ka"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7atmx"]
+size = Vector3(1, 1, 4.65196)
+
+[node name="PanelBlocker" type="Node3D"]
+transform = Transform3D(3.31103, 0, 0, 0, 2.15591, 0, 0, 0, 0.332864, 0, 0, 0)
+script = ExtResource("1_x2ktu")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Blocker"]
+mesh = SubResource("BoxMesh_l7jxo")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blocker"]
+shape = SubResource("BoxShape3D_hp0ka")
+
+[node name="Hotspot" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hotspot"]
+shape = SubResource("BoxShape3D_7atmx")

@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Build / export artifacts
+*.exe
+*.apk
+*.aab
+*.ipa
+*.pck
+*.zip
+*.tar
+*.tar.gz
+
+# IDE/editor
+.vscode/
+.idea/
